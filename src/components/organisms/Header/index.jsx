@@ -1,6 +1,7 @@
 import styles from "./header.module.css";
 
 import ThemeButton from "../../atoms/ThemeButton";
+import BagCount from "../../atoms/BagCount";
 
 export default function Header() {
   return (
@@ -10,7 +11,7 @@ export default function Header() {
       <div className={styles.actions}>
         <ThemeButton />
 
-        <p>🛍️</p>
+        <BagCount />
       </div>
     </header>
   );
