@@ -1,12 +1,14 @@
 import styles from "./header.module.css";
 
+import ThemeButton from "../../atoms/ThemeButton";
+
 export default function Header() {
   return (
     <header className={styles.header}>
       <h1 className={styles.logo}>♻️ Garimpo</h1>
 
       <div className={styles.actions}>
-        <button>🌙 Escuro</button>
+        <ThemeButton />
 
         <p>🛍️</p>
       </div>
