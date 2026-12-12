@@ -1,0 +1,57 @@
+.card,
+.cardDark {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 160px;
+  padding: 16px;
+  border: 1px solid #d8cfc4;
+  border-radius: 12px;
+}
+
+.card {
+  background-color: #fffaf3;
+}
+
+.cardDark {
+  background-color: #2a2622;
+  border-color: #3a342e;
+}
+
+.emoji {
+  font-size: 40px;
+}
+
+.name {
+  font-size: 16px;
+}
+
+.size {
+  font-size: 14px;
+}
+
+.price {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.button,
+.added {
+  margin-top: 8px;
+  padding: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+}
+
+.button {
+  color: #ffffff;
+  background-color: #a3441f;
+  cursor: pointer;
+}
+
+.added {
+  color: #2b2118;
+  background-color: #d8cfc4;
+}
