@@ -6,20 +6,23 @@ import ProductList from "./components/organisms/ProductList";
 import PageLayout from "./components/templates/PageLayout";
 
 import BagProvider from "./contexts/BagProvider";
+import ThemeProvider from "./contexts/ThemeProvider";
 
 function App() {
   return (
-    <BagProvider>
-      <PageLayout>
-        <Header />
+    <ThemeProvider>
+      <BagProvider>
+        <PageLayout>
+          <Header />
 
-        <main className="content">
-          <ProductList />
-        </main>
+          <main className="content">
+            <ProductList />
+          </main>
 
-        <Footer />
-      </PageLayout>
-    </BagProvider>
+          <Footer />
+        </PageLayout>
+      </BagProvider>
+    </ThemeProvider>
   );
 }
 
