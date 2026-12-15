@@ -3,7 +3,7 @@ import { useState } from "react";
 import BagContext from "./BagContext";
 
 export default function BagProvider({children}) {
-  const [bag, setBag] = useState(["info 1","info 1","info 1"])
+  const [bag, setBag] = useState([{ id: 4, name: "Bolsa de couro", size: "Único", price: 75, emoji: "👜" }])
 
   function addToBag(product) {
     setBag([...bag, product])
