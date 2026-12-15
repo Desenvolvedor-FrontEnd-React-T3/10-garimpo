@@ -5,17 +5,21 @@ import Footer from "./components/organisms/Footer";
 import ProductList from "./components/organisms/ProductList";
 import PageLayout from "./components/templates/PageLayout";
 
+import BagProvider from "./contexts/BagProvider";
+
 function App() {
   return (
-    <PageLayout>
-      <Header />
+    <BagProvider>
+      <PageLayout>
+        <Header />
 
-      <main className="content">
-        <ProductList />
-      </main>
+        <main className="content">
+          <ProductList />
+        </main>
 
-      <Footer />
-    </PageLayout>
+        <Footer />
+      </PageLayout>
+    </BagProvider>
   );
 }
 

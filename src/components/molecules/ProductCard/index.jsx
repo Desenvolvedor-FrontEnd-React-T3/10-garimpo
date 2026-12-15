@@ -1,6 +1,28 @@
+import { useContext } from "react";
+
 import styles from "./product-card.module.css";
 
+import BagContext from "../../../contexts/BagContext";
+
 export default function ProductCard({ product }) {
+  const { bag, addToBag, removeFromBag } = useContext(BagContext);
+
+  const pieceInBag = bag.find((item) => {
+    return item.id == product.id;
+  });
+
+  // console.log(pieceInBag)
+
+  const isInBag = pieceInBag != undefined;
+
+  function handleClick() {
+    if (isInBag) {
+      removeFromBag(product.id);
+    } else {
+      addToBag(product);
+    }
+  }
+
   return (
     <article className={styles.card}>
       <span className={styles.emoji}>{product.emoji}</span>
@@ -8,7 +30,12 @@ export default function ProductCard({ product }) {
       <p className={styles.size}>{product.size}</p>
       <p className={styles.price}>{product.price}</p>
 
-      <button className={styles.button}>Adicionar à sacola</button>
+      <button
+        className={isInBag ? styles.added : styles.button}
+        onClick={handleClick}
+      >
+        {isInBag ? "Remover da sacola" : "Adicionar à sacola"}
+      </button>
     </article>
   );
 }
