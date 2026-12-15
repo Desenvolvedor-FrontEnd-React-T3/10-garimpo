@@ -5,7 +5,7 @@ import styles from "./product-card.module.css";
 import BagContext from "../../../contexts/BagContext";
 
 export default function ProductCard({ product }) {
-  const { bag, addToBag } = useContext(BagContext);
+  const { bag, addToBag, removeFromBag } = useContext(BagContext);
 
   const pieceInBag = bag.find((item) => {
     return item.id == product.id;
@@ -14,6 +14,14 @@ export default function ProductCard({ product }) {
   // console.log(pieceInBag)
 
   const isInBag = pieceInBag != undefined;
+
+  function handleClick() {
+    if (isInBag) {
+      removeFromBag(product.id);
+    } else {
+      addToBag(product);
+    }
+  }
 
   return (
     <article className={styles.card}>
@@ -24,10 +32,9 @@ export default function ProductCard({ product }) {
 
       <button
         className={isInBag ? styles.added : styles.button}
-        disabled={isInBag}
-        onClick={() => addToBag(product)}
+        onClick={handleClick}
       >
-        {isInBag ? "Na sacola ✓" : "Adicionar à sacola"}
+        {isInBag ? "Remover da sacola" : "Adicionar à sacola"}
       </button>
     </article>
   );
